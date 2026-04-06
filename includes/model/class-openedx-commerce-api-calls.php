@@ -11,7 +11,10 @@
 
 namespace OpenedX_Commerce\model;
 
-require_once plugin_dir_path( dirname( __DIR__ ) ) . 'vendor/autoload.php';
+$vendor_autoload = plugin_dir_path( dirname( __DIR__ ) ) . 'vendor/autoload.php';
+if ( file_exists( $vendor_autoload ) ) {
+	require_once $vendor_autoload;
+}
 use DateTime;
 use DateInterval;
 use GuzzleHttp\Client;

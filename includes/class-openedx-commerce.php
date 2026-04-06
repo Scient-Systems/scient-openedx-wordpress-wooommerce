@@ -17,6 +17,7 @@ namespace OpenedX_Commerce;
 
 use OpenedX_Commerce\admin\Openedx_Commerce_Admin;
 use OpenedX_Commerce\public\Openedx_Commerce_Public;
+use OpenedX_Commerce\public\Openedx_Commerce_Checkout_Prefill;
 use OpenedX_Commerce\admin\views\Openedx_Commerce_Settings;
 use OpenedX_Commerce\model\Openedx_Commerce_Enrollment;
 
@@ -113,6 +114,12 @@ class Openedx_Commerce {
 		 */
 		include_once plugin_dir_path( __DIR__ )
 			. 'public/class-openedx-commerce-public.php';
+
+		/**
+		 * The class responsible for checkout prefill functionality.
+		 */
+		include_once plugin_dir_path( __DIR__ )
+			. 'public/class-openedx-commerce-checkout-prefill.php';
 
 		$this->loader = new Openedx_Commerce_Loader();
 
@@ -225,6 +232,16 @@ class Openedx_Commerce {
 
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
+
+		// Checkout prefill functionality.
+		$checkout_prefill = new Openedx_Commerce_Checkout_Prefill();
+
+		$this->loader->add_action( 'wp', $checkout_prefill, 'capture_user_email' );
+		$this->loader->add_action( 'woocommerce_add_to_cart', $checkout_prefill, 'transfer_email_on_add_to_cart', 10, 6 );
+		$this->loader->add_action( 'wp', $checkout_prefill, 'set_customer_email_on_checkout', 20 );
+		$this->loader->add_filter( 'woocommerce_checkout_fields', $checkout_prefill, 'prefill_checkout_field_defaults' );
+		$this->loader->add_filter( 'woocommerce_checkout_get_value', $checkout_prefill, 'prefill_checkout_fields', 10, 2 );
+		$this->loader->add_action( 'woocommerce_thankyou', $checkout_prefill, 'clear_stored_email' );
 	}
 
 	/**
