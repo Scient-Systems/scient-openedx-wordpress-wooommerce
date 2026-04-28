@@ -53,3 +53,19 @@ echo 2. Go to Plugins → Add New → Upload Plugin
 echo 3. Install and activate
 echo.
 pause
+
+
+nhk$h5cwXc8SMT?
+
+nhk$h5cwXc8SMT?
+
+tutor config save \
+  --set RUN_SMTP=false \
+  --set SMTP_HOST=smtp.titan.email \
+  --set SMTP_PORT=465 \
+  --set SMTP_USE_SSL=true \
+  --set SMTP_USE_TLS=false \
+  --set SMTP_USERNAME=noreply@stemquestacademy.com \
+  --set SMTP_PASSWORD='nhk$h5cwXc8SMT?' \
+  --set CONTACT_EMAIL=noreply@stemquestacademy.com \
+  --set DEFAULT_FROM_EMAIL=noreply@stemquestacademy.com

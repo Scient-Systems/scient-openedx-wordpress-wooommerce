@@ -264,6 +264,11 @@ class Openedx_Commerce_Admin {
 
 		$nonce = wp_create_nonce( 'openedx_commerce_custom_product_nonce' );
 
+		// Explicitly fetch meta values to ensure they load properly,
+		// especially when created via REST API.
+		$course_id = get_post_meta( $post->ID, '_course_id', true );
+		$mode      = get_post_meta( $post->ID, '_mode', true );
+
 		echo '<div class="custom_options_group">';
 
 		echo '<input type="hidden" name="openedx_commerce_custom_product_nonce" value="' . esc_attr( $nonce ) . '">';
@@ -274,6 +279,7 @@ class Openedx_Commerce_Admin {
 				'label'       => __( 'Open edX Course ID', 'openedx-commerce' ),
 				'placeholder' => '',
 				'desc_tip'    => 'true',
+				'value'       => esc_attr( $course_id ),
 				'description' => __(
 					'Ex: course-v1:edX+DemoX+Demo_Course.
 					<br><br> You can find the Open edX Course ID
@@ -288,6 +294,7 @@ class Openedx_Commerce_Admin {
 				'id'          => '_mode',
 				'label'       => __( 'Open edX Course Mode', 'openedx-commerce' ),
 				'desc_tip'    => 'true',
+				'value'       => esc_attr( $mode ),
 				'description' => __(
 					'Select the mode for your course. 
 					Make sure to set a mode that your course has.',

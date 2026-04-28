@@ -122,6 +122,29 @@ class Openedx_Commerce_Checkout_Prefill {
 	}
 
 	/**
+	 * Check if current page is a checkout page.
+	 *
+	 * Supports both standard WooCommerce checkout and custom checkout URLs.
+	 *
+	 * @since    2.2.0
+	 * @return bool True if on checkout page.
+	 */
+	private function is_checkout_page() {
+		// Standard WooCommerce check.
+		if ( function_exists( 'is_checkout' ) && is_checkout() ) {
+			return true;
+		}
+
+		// Fallback: check URL for checkout pattern.
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		if ( strpos( $request_uri, '/checkout' ) !== false && strpos( $request_uri, 'order-received' ) === false ) {
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
 	 * Set customer email on checkout page load.
 	 *
 	 * This directly sets the billing email on WooCommerce customer object.
@@ -131,7 +154,7 @@ class Openedx_Commerce_Checkout_Prefill {
 	 */
 	public function set_customer_email_on_checkout() {
 		// Only run on checkout page.
-		if ( ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
+		if ( ! $this->is_checkout_page() ) {
 			return;
 		}
 
@@ -225,8 +248,8 @@ class Openedx_Commerce_Checkout_Prefill {
 			return $value;
 		}
 
-		// Skip admin/AJAX.
-		if ( is_admin() || defined( 'DOING_AJAX' ) ) {
+		// Skip admin only (not AJAX - WooCommerce checkout uses AJAX).
+		if ( is_admin() && ! defined( 'DOING_AJAX' ) ) {
 			return $value;
 		}
 
